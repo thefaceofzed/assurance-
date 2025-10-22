@@ -1,0 +1,909 @@
+la premiere interface contient un design professionnel pour avec les couleurs et logo de atlantasand avec une ptite interface en haut a droite contient juste username password et button de connexion , apres login acceder au dashbord qui contient a droite un sidebare contient la liste des filiale(MH, MP, MT,MES, TCGM) premiere page affiche des graphique concern les fialiel opour affiche des graphes  par exemple des chart  , au desous de les filalie cote side bare affiche gestion fialile pour ajouter des filel Filiale
+
+Interface principale : Liste des filiales
+
+Actions : Créer, Modifier, Supprimer, Détails
+
+Notes : Chaque utilisateur sera lié à une filiale, donc c’est la base. Filiale
+
+Objectif : gérer les filiales de la société.
+
+Champs nécessaires :
+
+Nom
+
+Code
+
+Adresse
+
+ContactPrincipal
+
+Telephone
+
+Email
+
+SIRET
+
+Activite
+
+Interface / Composants :
+
+Liste Filiales : tableau avec Nom, Code, Contact, Email, Activité
+
+Formulaire Filiale : pour création / modification
+
+Détails : affichage complet, lecture seule
+
+Actions : créer, modifier, supprimer et la gestion des utilisateurs  Utilisateur / Role
+
+Interface utilisateurs :
+
+Créer / Modifier / Supprimer utilisateur
+
+Lister tous les utilisateurs d’une filiale
+
+Affecter un rôle (RoleID)
+
+Interface rôle :
+
+Créer / Modifier / Supprimer rôle
+
+Gérer permissions (text ou JSON) Role
+
+Objectif : gérer les rôles des utilisateurs et leurs permissions.
+
+Champs nécessaires :
+
+Libelle
+
+Permissions (JSON ou texte structuré)
+
+Interface :
+
+Liste Rôles : Nom + actions
+
+Formulaire Rôle : ajouter / modifier rôle + permissions
+
+Détails : lecture seule    apres dans chaque filale en hauts en vu le meme principe Type de contrat & Prestataire
+Utilisateur
+
+Objectif : gérer les utilisateurs d’une filiale.
+
+Champs nécessaires :
+
+Matricule
+
+Nom
+
+Prenom
+
+Email
+
+Telephone
+
+Actif (checkbox)
+
+DateCreation (auto)
+
+LastLogin (auto)
+
+RoleID (dropdown lié à Role)
+
+FilialeID (dropdown lié à Filiale)
+TypeContrat : Gérer les types de contrat (Libelle + Paramètres)
+
+Prestataire : Gestion des prestataires
+
+Créer / Modifier / Supprimer
+
+Associer un TypePrestataire
+
+:four: Bien assuré
+
+Interface pour créer / modifier / supprimer un bien
+
+Lister les biens par filiale
+
+Inclure info technique (Marque, Modèle, Localisation, Dates, Statut)
+
+Lier aux contrats (via CONTRAT_BIEN)
+
+:five: Contrat
+
+Interface Contrat :
+
+Créer un contrat : sélectionner Filiale, Assureur, TypeContrat
+
+Détails : Prime, Durée, Statut
+
+Lier les biens assurés
+
+Sous-interfaces :
+
+Contrat Bien
+
+Contrat Document
+
+:six: Sinistre
+
+Interface pour enregistrer un sinistre
+
+Lier un bien et un conducteur
+
+TypeSinistre, CabinetExpertise (prestataire), montant
+
+HistoriqueSinistre (suivi du changement de statut)
+
+Sinistre Document (upload PDF, image…)
+
+:seven: Conducteur
+
+Interface pour créer / modifier / supprimer conducteur
+
+Lier à Filiale et biens
+
+:eight: Prime / Facture / Règlement
+
+Interface Prime :
+
+Liste des primes d’un contrat
+
+Créer / Modifier / Paiement
+
+Facture : liée au contrat
+
+Règlement : paiement des factures
+
+:nine: Avenant
+
+Créer un avenant sur un contrat existant
+
+Suivi de modification / archive
+
+1:zero: Déléguation
+
+DétailDelegation + Couverture d’un bien
+
+Notifications pour filiale
+
+1:one: Alertes / Audit
+
+Interface lecture seule pour admin
+
+Suivi des actions utilisateurs et alertes système
+
+:bulb: Recommandation pour commencer :
+Pour M1, je te conseille de commencer par :
+
+Filiale
+
+Utilisateur + Role
+
+Bien assuré
+
+Contrat + Contrat Bien + Contrat Document
+
+Ces interfaces couvrent la base de l’assurance pour une filiale et permettront de tester les relations principales.
+Après ça, tu peux continuer avec Conducteur → Sinistre → Prime / Facture / Règlement → Avenant → Délégation → Alertes / Audit. 
+TypeContrat
+
+Objectif : définir les types de contrats.
+
+Champs nécessaires :
+
+Libelle
+
+Parametres (text ou JSON)
+
+Interface :
+
+Liste des types de contrat
+
+Formulaire création / modification
+
+Détails
+
+5️⃣ Prestataire
+
+Objectif : gérer les prestataires d’assurance ou intermédiaires.
+
+Champs nécessaires :
+
+Nom
+
+TypePrestataireID (dropdown)
+
+Contact
+
+Telephone
+
+Email
+
+Notes
+
+Interface :
+
+Liste prestataires
+
+Formulaire création / modification
+
+Détails
+
+6️⃣ TypeBien
+
+Objectif : gérer les types de biens assurés.
+
+Champs nécessaires :
+
+Libelle
+
+Description
+
+Interface :
+
+Liste types de biens
+
+Formulaire création / modification
+
+Détails
+
+7️⃣ BienAssure
+
+Objectif : gérer les biens assurés pour chaque filiale.
+
+Champs nécessaires :
+
+CodeBien
+
+Designation
+
+TypeBienID (dropdown)
+
+Marque, Modele, NumeroSerie
+
+ValeurAchat
+
+DateAcquisition, DateMiseEnService
+
+Statut
+
+Localisation
+
+FilialeID (dropdown)
+
+Description
+
+DateVisiteTechnique, EcheanceVisiteTechnique
+
+DateAssurance, EcheanceAssurance
+
+CarteGrise, CarteVerte
+
+Interface :
+
+Liste des biens
+
+Formulaire création / modification
+
+Détails
+
+Actions : lier à contrat, télécharger documents techniques
+
+8️⃣ Contrat
+
+Objectif : gérer les contrats pour les biens assurés.
+
+Champs nécessaires :
+
+NumPolice
+
+FilialeID (dropdown)
+
+AssureurID (Prestataire)
+
+TypeContratID (dropdown)
+
+DateDebut, DateFin
+
+DureeMois
+
+PrimeAnnuelle
+
+Statut
+
+Description
+
+Preavis
+
+IntermediaireID (Prestataire)
+
+Sous-entités à gérer via sous-interfaces :
+
+ContratBien : lier un ou plusieurs biens au contrat
+
+ContratDocument : upload de documents
+
+9️⃣ Sinistre
+
+Objectif : enregistrer un sinistre lié à un bien et conducteur.
+
+Champs nécessaires :
+
+NumSinistre
+
+BienID (dropdown)
+
+ConducteurID (dropdown)
+
+CabinetExpertise (Prestataire)
+
+MontantDevis, MontantFacture, MontantRegle
+
+DateSurvenance
+
+TypeSinistreID (dropdown)
+
+Statut
+
+Gravite
+
+Description
+
+Fautif
+
+DateCloture
+
+TYPE_PV
+
+Interface :
+
+Liste sinistres
+
+Formulaire création / modification
+
+HistoriqueSinistre (changement de statut)
+
+SinistreDocument (upload documents)
+
+10️⃣ Conducteur
+
+Objectif : gérer les conducteurs associés aux biens.
+
+Champs nécessaires :
+
+Matricule
+
+Nom, Prenom
+
+NumPermis
+
+DateExpPermis
+
+Telephone
+
+Email
+
+FilialeID
+
+Actif
+
+Interface :
+
+Liste conducteurs
+
+Formulaire création / modification
+
+Détails
+
+11️⃣ Prime / Facture / Règlement
+
+Objectif : gérer les primes d’assurance et paiements.
+ COLORS : #0073bb  ///////// #0073bb //////// #0073bb   ( MAINly the blue  
+Prime :
+
+ContratID (dropdown)
+
+DateEcheance
+
+PrimeNette, Taxe, ACC, PrimeTotale
+
+Statut
+
+ModePaiement
+
+ReferencePaiement
+
+DatePaiement
+
+Facture :
+
+NumFacture, NumDossier
+
+ContratID
+
+FilialeID
+
+PrimeNet, Taxe, Accessoire, Timbre, Cnpac, FraiGestion, PrimeTotale
+
+TypeFacture, AgentQuittance
+
+DateReception, DateFacture
+
+Etat
+
+Reglement :
+
+NumQuittance
+
+FactureID
+
+DatePaiement
+
+Montant
+
+Mode, ReferenceBanque
+
+Interface :
+
+Liste / suivi paiements
+
+Formulaire création / modification
+
+Lien Prime → Facture → Reglement
+Filiale
+
+Interface principale : Liste des filiales
+
+Actions : Créer, Modifier, Supprimer, Détails
+
+Notes : Chaque utilisateur sera lié à une filiale, donc c’est la base.
+
+2️⃣ Utilisateur / Role
+
+Interface utilisateurs :
+
+Créer / Modifier / Supprimer utilisateur
+
+Lister tous les utilisateurs d’une filiale
+
+Affecter un rôle (RoleID)
+
+Interface rôle :
+
+Créer / Modifier / Supprimer rôle
+
+Gérer permissions (text ou JSON)
+
+3️⃣ Type de contrat & Prestataire
+
+TypeContrat : Gérer les types de contrat (Libelle + Paramètres)
+
+Prestataire : Gestion des prestataires
+
+Créer / Modifier / Supprimer
+
+Associer un TypePrestataire
+
+4️⃣ Bien assuré
+
+Interface pour créer / modifier / supprimer un bien
+
+Lister les biens par filiale
+
+Inclure info technique (Marque, Modèle, Localisation, Dates, Statut)
+
+Lier aux contrats (via CONTRAT_BIEN)
+
+5️⃣ Contrat
+
+Interface Contrat :
+
+Créer un contrat : sélectionner Filiale, Assureur, TypeContrat
+
+Détails : Prime, Durée, Statut
+
+Lier les biens assurés
+
+Sous-interfaces :
+
+Contrat Bien
+
+Contrat Document
+
+6️⃣ Sinistre
+
+Interface pour enregistrer un sinistre
+
+Lier un bien et un conducteur
+
+TypeSinistre, CabinetExpertise (prestataire), montant
+
+HistoriqueSinistre (suivi du changement de statut)
+
+Sinistre Document (upload PDF, image…)
+
+7️⃣ Conducteur
+
+Interface pour créer / modifier / supprimer conducteur
+
+Lier à Filiale et biens
+
+8️⃣ Prime / Facture / Règlement
+
+Interface Prime :
+
+Liste des primes d’un contrat
+
+Créer / Modifier / Paiement
+
+Facture : liée au contrat
+
+Règlement : paiement des factures
+
+9️⃣ Avenant
+
+Créer un avenant sur un contrat existant
+
+Suivi de modification / archive
+
+10️⃣ Déléguation
+
+DétailDelegation + Couverture d’un bien
+
+Notifications pour filiale
+
+11️⃣ Alertes / Audit
+
+Interface lecture seule pour admin
+
+Suivi des actions utilisateurs et alertes système Filiale
+
+Objectif : gérer les filiales de la société.
+
+Champs nécessaires :
+
+Nom
+
+Code
+
+Adresse
+
+ContactPrincipal
+
+Telephone
+
+Email
+
+SIRET
+
+Activite
+
+Interface / Composants :
+
+Liste Filiales : tableau avec Nom, Code, Contact, Email, Activité
+
+Formulaire Filiale : pour création / modification
+
+Détails : affichage complet, lecture seule
+
+Actions : créer, modifier, supprimer
+
+2️⃣ Role
+
+Objectif : gérer les rôles des utilisateurs et leurs permissions.
+
+Champs nécessaires :
+
+Libelle
+
+Permissions (JSON ou texte structuré)
+
+Interface :
+
+Liste Rôles : Nom + actions
+
+Formulaire Rôle : ajouter / modifier rôle + permissions
+
+Détails : lecture seule
+
+3️⃣ Utilisateur
+
+Objectif : gérer les utilisateurs d’une filiale.
+
+Champs nécessaires :
+
+Matricule
+
+Nom
+
+Prenom
+
+Email
+
+Telephone
+
+Actif (checkbox)
+
+DateCreation (auto)
+
+LastLogin (auto)
+
+RoleID (dropdown lié à Role)
+
+FilialeID (dropdown lié à Filiale)
+
+Interface :
+
+Liste utilisateurs : Nom, Prenom, Email, Téléphone, Rôle, Statut
+
+Formulaire utilisateur : création / modification
+
+Détails : lecture seule
+
+Actions : activer / désactiver, modifier, supprimer
+
+4️⃣ TypeContrat
+
+Objectif : définir les types de contrats.
+
+Champs nécessaires :
+
+Libelle
+
+Parametres (text ou JSON)
+
+Interface :
+
+Liste des types de contrat
+
+Formulaire création / modification
+
+Détails
+
+5️⃣ Prestataire
+
+Objectif : gérer les prestataires d’assurance ou intermédiaires.
+
+Champs nécessaires :
+
+Nom
+
+TypePrestataireID (dropdown)
+
+Contact
+
+Telephone
+
+Email
+
+Notes
+
+Interface :
+
+Liste prestataires
+
+Formulaire création / modification
+
+Détails
+
+6️⃣ TypeBien
+
+Objectif : gérer les types de biens assurés.
+
+Champs nécessaires :
+
+Libelle
+
+Description
+
+Interface :
+
+Liste types de biens
+
+Formulaire création / modification
+
+Détails
+
+7️⃣ BienAssure
+
+Objectif : gérer les biens assurés pour chaque filiale.
+
+Champs nécessaires :
+
+CodeBien
+
+Designation
+
+TypeBienID (dropdown)
+
+Marque, Modele, NumeroSerie
+
+ValeurAchat
+
+DateAcquisition, DateMiseEnService
+
+Statut
+
+Localisation
+
+FilialeID (dropdown)
+
+Description
+
+DateVisiteTechnique, EcheanceVisiteTechnique
+
+DateAssurance, EcheanceAssurance
+
+CarteGrise, CarteVerte
+
+Interface :
+
+Liste des biens
+
+Formulaire création / modification
+
+Détails
+
+Actions : lier à contrat, télécharger documents techniques
+
+8️⃣ Contrat
+
+Objectif : gérer les contrats pour les biens assurés.
+
+Champs nécessaires :
+
+NumPolice
+
+FilialeID (dropdown)
+
+AssureurID (Prestataire)
+
+TypeContratID (dropdown)
+
+DateDebut, DateFin
+
+DureeMois
+
+PrimeAnnuelle
+
+Statut
+
+Description
+
+Preavis
+
+IntermediaireID (Prestataire)
+
+Sous-entités à gérer via sous-interfaces :
+
+ContratBien : lier un ou plusieurs biens au contrat
+
+ContratDocument : upload de documents
+
+9️⃣ Sinistre
+
+Objectif : enregistrer un sinistre lié à un bien et conducteur.
+
+Champs nécessaires :
+
+NumSinistre
+
+BienID (dropdown)
+
+ConducteurID (dropdown)
+
+CabinetExpertise (Prestataire)
+
+MontantDevis, MontantFacture, MontantRegle
+
+DateSurvenance
+
+TypeSinistreID (dropdown)
+
+Statut
+
+Gravite
+
+Description
+
+Fautif
+
+DateCloture
+
+TYPE_PV
+
+Interface :
+
+Liste sinistres
+
+Formulaire création / modification
+
+HistoriqueSinistre (changement de statut)
+
+SinistreDocument (upload documents)
+
+10️⃣ Conducteur
+
+Objectif : gérer les conducteurs associés aux biens.
+
+Champs nécessaires :
+
+Matricule
+
+Nom, Prenom
+
+NumPermis
+
+DateExpPermis
+
+Telephone
+
+Email
+
+FilialeID
+
+Actif
+
+Interface :
+
+Liste conducteurs
+
+Formulaire création / modification
+
+Détails
+
+11️⃣ Prime / Facture / Règlement
+
+Objectif : gérer les primes d’assurance et paiements.
+
+Prime :
+
+ContratID (dropdown)
+
+DateEcheance
+
+PrimeNette, Taxe, ACC, PrimeTotale
+
+Statut
+
+ModePaiement
+
+ReferencePaiement
+
+DatePaiement
+
+Facture :
+
+NumFacture, NumDossier
+
+ContratID
+
+FilialeID
+
+PrimeNet, Taxe, Accessoire, Timbre, Cnpac, FraiGestion, PrimeTotale
+
+TypeFacture, AgentQuittance
+
+DateReception, DateFacture
+
+Etat
+
+Reglement :
+
+NumQuittance
+
+FactureID
+
+DatePaiement
+
+Montant
+
+Mode, ReferenceBanque
+
+Interface :
+
+Liste / suivi paiements
+
+Formulaire création / modification
+
+Lien Prime → Facture → Reglement

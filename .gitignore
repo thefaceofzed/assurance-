@@ -1,0 +1,34 @@
+# Node
+node_modules/
+/dist/
+/.DS_Store
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite
+.vite
+
+# Editor
+.vscode/
+.idea/
+
+# Mac
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Test
+coverage/
+
+# build
+build/
+
+# OS files
+Thumbs.db
